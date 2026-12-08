@@ -47,7 +47,7 @@ footer{max-width:1200px;margin:40px auto 0;padding:16px max(3vw,16px) 40px}
 .pin{font:700 12px/1.2 'IBM Plex Sans KR',sans-serif;min-height:0;border:2px solid #fff;border-radius:12px;padding:4px 8px;color:#fff;background:#8a1f5c;box-shadow:0 1px 4px #0006;white-space:nowrap}.pin.k{background:#00696b}.pin.lo{background:#ffd838;color:#17191c;border:3px solid #17191c;font-size:14px;animation:pu 1.4s infinite}.pin.sel{outline:3px solid #17191c}#mv.far .pin:not(.lo):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:0;width:18px;height:18px;border-radius:50%}@keyframes pu{50%{box-shadow:0 0 0 9px #ffd83888}}
 @media(prefers-reduced-motion:reduce){.pin,.mp{animation:none!important}#low{transition:none}}
 @media(max-width:800px){.split{flex-direction:column;align-items:stretch}.split.o #low{width:100%}.mp{width:100%;margin:0 0 18px;order:-1;position:static}#mv{height:320px}}
-</style><script src="config.js"></script></head><body>
+</style><script src="config.js"></script><script src="ga.js"></script></head><body>
 <header><h1 id="ttl">쁨·밴스 시술 최저가</h1><p class="m" id="sub">가격을 불러오는 중이에요.</p>
 <nav><a href="#low">시술별 최저가</a><a href="#trial">1회 체험가 최저가</a><a href="#oneplus">1+1 최저가</a><a href="#track">이벤트 전후 가격</a><a href="#region">권역별 최저가</a><a href="#community">커뮤니티 가성비</a><a href="#source">수집 지점</a></nav></header>
 <main>
@@ -62,7 +62,7 @@ footer{max-width:1200px;margin:40px auto 0;padding:16px max(3vw,16px) 40px}
 <section id="s-community" hidden><h2>커뮤니티 가성비 시술, 어디가 제일 싼가</h2><p class="m">더쿠 2개, 인스티즈 2개 글을 요약한 개인 후기예요. 효과를 보장하지 않고, 피부 상태에 따라 안 맞을 수 있으니 시술 전 의사 상담이 필요해요.</p><div id="com"></div></section>
 <section id="s-source" hidden><h2>가격을 확인한 지점</h2><p>쁨의원 21개, 밴스의원 58개 지점이에요. 밴스 국내 71개 지점 중 13개(부산센텀, 해운대, 서귀포, 세종, 순천, 아산, 원주, 양산, 제주2호, 진주, 창원, 충주, 포항)는 확인 중에 사이트 접속이 끊겨 빠졌어요. 천안점은 체험가 일부만 확인했어요.</p><p class="m">밴스는 지점별 첫 이벤트 화면과 시술 검색 결과를 읽었고, 전체 메뉴를 다 담은 것은 아니에요. 체험가 여부는 병원이 적은 문구로 구분했어요. 표시가 없어도 조건이 있을 수 있어요.</p><div class="two"><div><h3 class="P">쁨의원</h3><p id="lp"></p></div><div><h3 class="V">밴스의원</h3><p class="m">누르면 네이버 지도에서 지점을 찾아요. 위치와 전화번호를 볼 수 있어요. <a href="https://www.vandsclinics.com" target="_blank" rel="noopener">밴스 공식 홈페이지</a>는 지금 접속이 안 될 수 있어요.</p><p id="lv"></p></div></div></section>
 </main>
-<footer class="m">개인이 2026년 12월 8일 공개 가격을 정리한 페이지로, 쁨의원·밴스의원과 관련이 없어요. 광고가 아니며 가격이 바뀌었거나 잘못 읽었을 수 있으니 예약 전 병원에 확인하세요. 모든 가격은 VAT 10%를 포함해 계산했어요. 병원 화면의 VAT 별도 가격에 1.1을 곱했고, 원본이 VAT 포함·없음이면 그대로 뒀어요. VAT가 붙지 않는 치료 목적 시술은 실제로 더 쌀 수 있어요. 1회 체험가·첫방문가는 대개 한 번만 적용되고, 같은 시술도 용량·장비·추가금 조건이 달라요. 시술명을 눌러 조건을 확인하세요.</footer>
+<footer class="m">개인이 2026년 12월 8일 공개 가격을 정리한 페이지로, 쁨의원·밴스의원과 관련이 없어요. 광고가 아니며 가격이 바뀌었거나 잘못 읽었을 수 있으니 예약 전 병원에 확인하세요. 모든 가격은 VAT 10%를 포함해 계산했어요. 병원 화면의 VAT 별도 가격에 1.1을 곱했고, 원본이 VAT 포함·없음이면 그대로 뒀어요. VAT가 붙지 않는 치료 목적 시술은 실제로 더 쌀 수 있어요. 1회 체험가·첫방문가는 대개 한 번만 적용되고, 같은 시술도 용량·장비·추가금 조건이 달라요. 시술명을 눌러 조건을 확인하세요.<br>방문자 수와 버튼·링크 클릭을 세려고 구글 애널리틱스(쿠키)를 써요. 고민·검색 칸에 적은 내용은 애널리틱스로 보내지 않아요.</footer>
 <script>{
 const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),W=n=>Number(n).toLocaleString('ko-KR')+'원';
 const IMP='프리미엄|수입|독일|미국|제오민|엘러간|내성|코어|티엠버스|보툴렉스',MU='([2-9]|10|20)\\s*회|\\d\\+\\d회|회원|패키지|PKG|옵션';

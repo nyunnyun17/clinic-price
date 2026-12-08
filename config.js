@@ -1,2 +1,2 @@
-// 카카오 개발자센터 > 내 앱 > 앱 키에서 'JavaScript 키'를 따옴표 안에 붙여넣으세요.
-window.KAKAO_KEY = '';
+// 카카오맵 JavaScript 키(공개용). 등록한 도메인에서만 동작합니다.
+window.KAKAO_KEY = 'adde0bf350824fcb5272e0364255968e';

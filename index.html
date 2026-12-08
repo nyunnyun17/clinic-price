@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>쁨·밴스 시술 최저가</title>
+<meta name="description" content="쁨의원과 밴스의원 지점별 시술 이벤트 가격을 권역별로 비교하고 지도에서 최저가 지점을 찾아보세요.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap">
+<style>
+/* VOICE: 꼼꼼한 친구의 가격 메모, 담백하게
+IDEA: 병원 접수대 가격표
+PICTURE: 시술별 최저가 목록 자체
+COLOUR and TYPE: 흰 바탕, 쁨=청록, 밴스=자두색 / IBM Plex Sans KR
+LAYOUT: 왼쪽 최저가 목록, 오른쪽 피부고민 */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#17191c,#eef0f2);--mut:light-dark(#5c636b,#a5adb6);--line:light-dark(#dfe3e6,#33383e);--soft:light-dark(#f3f5f6,#1f2327);--p:light-dark(#00696b,#5fd0cc);--v:light-dark(#8a1f5c,#f08fc4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 'IBM Plex Sans KR',system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
+main,header{max-width:1200px;margin:auto;padding:0 max(3vw,16px)}header{padding-top:28px}
+h1{font-size:clamp(26px,4vw,38px);line-height:1.15;margin:0 0 8px;text-wrap:balance}h2{font-size:21px;margin:0 0 8px}h3{font-size:17px;margin:0}
+p{margin:0 0 10px;max-width:70ch}.m{color:var(--mut);font-size:14px}a{color:inherit}
+.n{font-variant-numeric:tabular-nums;white-space:nowrap}.P{color:var(--p)}.V{color:var(--v)}
+nav{display:flex;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);margin:16px 0 22px}
+nav a{padding:11px 14px;text-decoration:none;color:var(--mut);font-weight:500;border-bottom:3px solid transparent}nav a.on{color:var(--ink);border-color:var(--ink)}
+input,select,button{font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 12px}button{cursor:pointer}
+button.on{background:var(--ink);color:var(--bg)}:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+section[hidden]{display:none}
+.two{display:grid;grid-template-columns:minmax(0,1fr) 350px;gap:36px;align-items:start}
+.row{border-top:1px solid var(--line)}.row summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:14px;padding:13px 4px;align-items:baseline}.row summary::-webkit-details-marker{display:none}
+.lns{grid-column:1/-1;display:grid;gap:2px;font-size:15px}.ln{display:grid;grid-template-columns:minmax(0,1.1fr) 110px minmax(0,1.5fr);gap:14px;align-items:baseline}.ln>:first-child{padding-left:14px}.ln>b{text-align:right}.tag{display:inline-block;font-size:13px;line-height:1.3;padding:1px 7px;border-radius:9px;background:light-dark(#ffe9a8,#5c4a10);white-space:nowrap}.tag.no{background:var(--soft);color:var(--mut)}.tools{display:grid;align-items:start;grid-template-columns:1fr 1fr;gap:28px;margin-bottom:28px}.tools>div{background:var(--soft);border-radius:12px;padding:18px}.sf{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.sf input[type=search]{flex:1 1 180px}.sf label{display:flex;gap:6px;align-items:center;min-height:44px;font-size:15px}.sf input[type=checkbox]{min-height:0;width:20px;height:20px}textarea{width:100%;font:inherit;color:inherit;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;margin-bottom:8px;resize:vertical}button:disabled{opacity:.5;cursor:default}.hit{display:flex;gap:12px;justify-content:space-between;padding:8px 0;border-top:1px solid var(--line);font-size:15px}#so{max-height:420px;overflow-y:auto;margin-top:8px}.hit>b,.more div>b.n{flex:none}#ai{border-top:1px solid var(--line);margin-top:12px}#ai summary{cursor:pointer;min-height:44px;padding-top:10px;font-weight:500}.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);text-decoration:none}.tools .m{margin-top:8px}.btn.pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:700;padding:0 18px}.fr{border-top:1px solid var(--line);padding:10px 0}.q{font-weight:700;margin:14px 0 4px}.a{white-space:pre-wrap;margin:0 0 10px}.ev{border-top:1px solid var(--line);padding:16px 4px}.eh{display:flex;justify-content:space-between;gap:6px 20px;flex-wrap:wrap;align-items:baseline}.eh h3{flex:1 1 260px}.ep{flex:none}.ep small{font-size:14px;margin-left:6px}.dfs{margin-top:10px;padding:10px 14px;background:var(--soft);border-radius:8px;font-size:15px}.dl{display:grid;grid-template-columns:96px minmax(0,1fr);gap:12px;padding:4px 0}.dl>b{text-align:right}.dfs summary{cursor:pointer;min-height:40px;padding-top:8px}.rr{display:grid;grid-template-columns:100px 120px minmax(0,1fr);gap:14px;padding:12px 4px;align-items:baseline}.row summary:hover{background:var(--soft)}.pr{font-size:21px;font-weight:700;text-align:right}
+.more{background:var(--soft);padding:10px 14px;margin-bottom:12px;border-radius:8px}.more div{display:flex;gap:12px;justify-content:space-between;padding:5px 0;font-size:14px}
+aside{background:var(--soft);border-radius:12px;padding:18px}.chips{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 14px}.chips button{font-size:14px;padding:0 12px}
+.note{border-top:1px solid var(--line);padding:11px 0;font-size:15px}
+.f{display:grid;grid-template-columns:2fr 1fr 1.4fr;gap:8px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:13px;color:var(--mut);font-weight:500}.r{text-align:right}
+.com{border-top:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:150px minmax(0,1fr) 270px;gap:22px}
+footer{max-width:1200px;margin:40px auto 0;padding:16px max(3vw,16px) 40px}
+@media(max-width:860px){.tools{grid-template-columns:minmax(0,1fr);gap:14px}.two,.com{grid-template-columns:minmax(0,1fr);gap:14px}.two{gap:28px}}
+@media(max-width:600px){.rr{grid-template-columns:70px 92px minmax(0,1fr);gap:8px}.rr .pr{font-size:17px}.f{grid-template-columns:1fr 1fr}.f input{grid-column:1/-1}.row summary{grid-template-columns:minmax(0,1fr) auto}.row summary>:nth-child(3){grid-column:1/-1;margin-top:-10px}.ln{grid-template-columns:84px 92px minmax(0,1fr);gap:8px}.ln>:first-child{padding:0}nav a{padding:11px 8px;font-size:15px}
+.t thead{display:none}.t tr{display:grid;grid-template-columns:1fr 1fr;padding:10px 0;border-bottom:1px solid var(--line)}.t td{border:0;padding:2px 4px;text-align:left}.t td:nth-child(2){grid-column:1/-1;order:-1;font-weight:500}.t td[data-l]::before{content:attr(data-l) " ";color:var(--mut);font-size:13px}}
+
+#zc button{min-height:48px;border-radius:24px;padding:0 18px;font-size:16px;font-weight:700}#zc small{font-weight:400}
+.split{display:flex;align-items:flex-start}#low{width:100%;flex:none;transition:width .38s cubic-bezier(.2,.8,.2,1);border-bottom:1px solid var(--line)}.split.o #low{width:52%}
+.mp{width:calc(48% - 24px);margin-left:24px;flex:none;position:sticky;top:16px;border:1px solid var(--line);border-radius:14px;overflow:hidden;animation:sl .38s}@keyframes sl{from{transform:translateX(60px);opacity:0}}.mp[hidden]{display:none}
+.mh,.mc{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;padding:10px 16px}#mv{height:440px;background:var(--soft);color:#17191c}.mn{margin:0;padding:8px 16px}.mc a{background:#ffe45c;color:#17191c;border:0;font-weight:700}
+.it{border-top:1px solid var(--line)}.it.on{background:light-dark(#fffbe6,#26240f)}.hd{width:100%;border:0;border-radius:0;background:none;text-align:left;padding:15px 12px;display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}.hd:hover{background:var(--soft)}.hd>:first-child{flex:1 1 150px}
+.lw{display:flex;gap:8px;align-items:center;white-space:nowrap}.lw i{font-style:normal;font-size:13px;font-weight:700;background:#17191c;color:#ffd838;padding:3px 8px;border-radius:6px}.lw b{font-size:23px;line-height:1.2;background:#ffe45c;color:#17191c;padding:2px 8px;border-radius:6px}.lw s{font-size:13px;color:var(--mut)}
+.pl{border:1.5px solid var(--ink);border-radius:22px;min-height:44px;display:inline-flex;align-items:center;padding:0 14px;font-size:15px;font-weight:500;white-space:nowrap}.on>.hd .pl,.hd:hover .pl{background:var(--ink);color:var(--bg)}
+.bl{padding:0 12px 16px;display:grid;gap:8px}.bg{display:grid;grid-template-columns:88px minmax(0,1fr);gap:12px}.bg>b{line-height:44px;text-align:right}.bg>span{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.bg button{font-size:15px}.bg button.lo{background:#ffe45c;color:#17191c}.bg button.sel{background:var(--ink);color:var(--bg)}
+.pin{font:700 12px/1.2 'IBM Plex Sans KR',sans-serif;min-height:0;border:2px solid #fff;border-radius:12px;padding:4px 8px;color:#fff;background:#8a1f5c;box-shadow:0 1px 4px #0006;white-space:nowrap}.pin.k{background:#00696b}.pin.lo{background:#ffd838;color:#17191c;border:3px solid #17191c;font-size:14px;animation:pu 1.4s infinite}.pin.sel{outline:3px solid #17191c}#mv.far .pin:not(.lo):not(.sel):not(:hover):not(:focus-visible){font-size:0;padding:0;width:18px;height:18px;border-radius:50%}@keyframes pu{50%{box-shadow:0 0 0 9px #ffd83888}}
+@media(prefers-reduced-motion:reduce){.pin,.mp{animation:none!important}#low{transition:none}}
+@media(max-width:800px){.split{flex-direction:column;align-items:stretch}.split.o #low{width:100%}.mp{width:100%;margin:0 0 18px;order:-1;position:static}#mv{height:320px}}
+</style><script src="config.js"></script></head><body>
+<header><h1 id="ttl">쁨·밴스 시술별 최저가</h1><p class="m" id="sub">가격을 불러오는 중이에요.</p>
+<nav><a href="#low">시술별 최저가</a><a href="#trial">1회 체험가 최저가</a><a href="#oneplus">1+1 최저가</a><a href="#track">이벤트 전후 가격</a><a href="#region">권역별 최저가</a><a href="#community">커뮤니티 가성비</a><a href="#source">수집 지점</a></nav></header>
+<main>
+<section id="s-low"><div class="tools"><div><h2>시술 검색</h2><div class="sf"><input id="sq" type="search" placeholder="예: 리쥬란, 침샘보톡스" aria-label="시술 검색"><select id="sr" aria-label="검색 지역"></select><label><input type="checkbox" id="st"> 체험가 빼기</label></div><div id="so" aria-live="polite"></div></div>
+<div><h2>고민으로 시술 찾기</h2><form id="af"><textarea id="aq" rows="2" maxlength="500" placeholder="예: 볼 모공이랑 턱선이 고민이야. 10만원 이하" aria-label="피부 고민"></textarea><div class="sf"><select id="ar" aria-label="내 지역"></select><a class="btn pri" id="go" role="button" tabindex="0" target="_blank" rel="noopener noreferrer">무료로 찾기</a><button id="fb0">여기서만 보기</button></div></form><p class="m" id="fm">무료로 찾기를 누르면 새 창에서 제미나이 기반 구글 AI로 고민이 자동으로 넘어가요. 확인 창이 뜨면 ‘예, 계속합니다’를 누르세요. 적은 고민은 구글로 전달돼요.</p><div id="fo" aria-live="polite"></div>
+<details id="ai"><summary>제미나이 앱으로 묻기</summary><p class="m">위에 적은 고민을 AI에게 보내요. 원할 때만 누르세요.</p><div class="sf"><a class="btn" id="gm" href="https://gemini.google.com/app" target="_blank" rel="noopener">제미나이 앱에 붙여넣기</a></div><p class="m" id="gs" role="status">제미나이는 질문과 가격표가 복사되고 새 창이 열려요. 붙여넣기(Ctrl+V)하고 보내면 돼요.</p><textarea id="gt" rows="4" readonly hidden aria-label="제미나이에 붙여넣을 질문"></textarea></details></div></div><h2>권역을 고르세요</h2><div class="chips" id="zc" role="group" aria-label="권역 선택"></div><div class="chips" id="chips" role="group" aria-label="피부고민"></div><div class="split" id="split"><div id="low"></div><div class="mp" id="mp" hidden><div class="mh"><h3 id="mt"></h3><button id="mx" aria-label="지도 닫기">✕</button></div><div id="mv"></div><p class="m mn" id="mn"></p><div class="mc" id="mc" aria-live="polite"></div></div></div><h2 style="margin-top:36px">피부고민별 커뮤니티 의견</h2><div id="notes"></div></section>
+<section id="s-trial" hidden><h2>1회 체험가·첫방문가만 모은 최저가</h2><p class="m">대개 처음 한 번만 되는 가격이에요. 병원이 체험가, 한정가, 첫방문, 초진으로 적은 항목만 비교했어요.</p><div class="chips" id="tc"></div><p class="m" id="tn"></p><div id="trial"></div></section>
+<section id="s-oneplus" hidden><h2>1+1 최저가</h2><p class="m">적힌 총액과 1개당 가격을 같이 보여드려요. 1+1은 2회가 아니라 2부위나 동반 시술일 수 있어 시술명을 확인하세요.</p><div class="chips" id="oc"></div><div id="op"></div></section>
+<section id="s-track" hidden><h2>이벤트가가 나중에 얼마로 바뀌나</h2><p class="m" id="th"></p>
+<div class="chips" id="ec"></div><div class="f"><input id="q" type="search" placeholder="시술명 검색 (예: 리쥬란)" aria-label="시술명 검색"><select id="fb" aria-label="병원"><option value="">쁨+밴스</option><option>쁨</option><option>밴스</option></select><select id="fe" aria-label="종류"><option value="1">할인 중만</option><option value="2">종료일 있는 것만</option><option value="4">지점마다 가격 다른 것만</option><option value="3">달마다 가격 바뀐 것만</option><option value="">전체</option></select></div><p class="m" id="cnt"></p><div id="tb"></div><p style="margin-top:14px"><button id="mo">더 보기</button></p></section>
+<section id="s-region" hidden><h2>시술 하나를 지역끼리 비교</h2><p><select id="rt" aria-label="시술 선택"></select></p><div id="rc"></div><h2 style="margin-top:36px">지역을 고르면 시술별 최저가</h2><div class="chips" id="rg"></div><p class="m" id="rn"></p><div id="rl"></div></section>
+<section id="s-community" hidden><h2>커뮤니티 가성비 시술, 어디가 제일 싼가</h2><p class="m">더쿠 2개, 인스티즈 2개 글을 요약한 개인 후기예요. 효과를 보장하지 않고, 피부 상태에 따라 안 맞을 수 있으니 시술 전 의사 상담이 필요해요.</p><div id="com"></div></section>
+<section id="s-source" hidden><h2>가격을 확인한 지점</h2><p>쁨의원 21개, 밴스의원 58개 지점이에요. 밴스 국내 71개 지점 중 13개(부산센텀, 해운대, 서귀포, 세종, 순천, 아산, 원주, 양산, 제주2호, 진주, 창원, 충주, 포항)는 확인 중에 사이트 접속이 끊겨 빠졌어요. 천안점은 체험가 일부만 확인했어요.</p><p class="m">밴스는 지점별 첫 이벤트 화면과 시술 검색 결과를 읽었고, 전체 메뉴를 다 담은 것은 아니에요. 체험가 여부는 병원이 적은 문구로 구분했어요. 표시가 없어도 조건이 있을 수 있어요.</p><div class="two"><div><h3 class="P">쁨의원</h3><p id="lp"></p></div><div><h3 class="V">밴스의원</h3><p class="m">누르면 네이버 지도에서 지점을 찾아요. 위치와 전화번호를 볼 수 있어요. <a href="https://www.vandsclinics.com" target="_blank" rel="noopener">밴스 공식 홈페이지</a>는 지금 접속이 안 될 수 있어요.</p><p id="lv"></p></div></div></section>
+</main>
+<footer class="m">개인이 2026년 12월 8일 공개 가격을 정리한 페이지로, 쁨의원·밴스의원과 관련이 없어요. 광고가 아니며 가격이 바뀌었거나 잘못 읽었을 수 있으니 예약 전 병원에 확인하세요. 모든 가격은 VAT 10%를 포함해 계산했어요. 병원 화면의 VAT 별도 가격에 1.1을 곱했고, 원본이 VAT 포함·없음이면 그대로 뒀어요. VAT가 붙지 않는 치료 목적 시술은 실제로 더 쌀 수 있어요. 1회 체험가·첫방문가는 대개 한 번만 적용되고, 같은 시술도 용량·장비·추가금 조건이 달라요. 시술명을 눌러 조건을 확인하세요.</footer>
+<script>{
+const $=i=>document.getElementById(i),E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),W=n=>Number(n).toLocaleString('ko-KR')+'원';
+const IMP='프리미엄|수입|독일|미국|제오민|엘러간|내성|코어|티엠버스|보툴렉스',MU='([2-9]|10|20)\\s*회|\\d\\+\\d회|회원|패키지|PKG|옵션';
+const T=[['wb','국산 주름보톡스','1부위','주름\\s*(보톡스|톡신)(?!.*[2-9]\\s*부위)',IMP+'|\\+|입꼬리(?! ?제외)|스킨|목주름|바디'],
+['jb','국산 턱보톡스','50U 안팎','턱\\s*(보톡스|톡신)',IMP+'|\\+|침샘|자갈|앞턱|턱끝|100|시술시|제로팻'],
+['sb','국산 스킨보톡스','얼굴 전체','얼굴\\s*전체\\s*스킨\\s*(보톡스|톡신)|스킨\\s*(보톡스|톡신).*얼굴\\s*전체',IMP+'|\\+'],
+['sh','슈링크 유니버스','100샷','슈링크.*(?<!\\d)100샷','\\+|아이|더마|바디|부스터|/'],
+['im','인모드','얼굴 1부위','인모드.*1부위','\\+|바디|복부|팔뚝'],
+['on','온다 리프팅','얼굴 10KJ','온다.*(?<!\\d)(10\\s*KJ|1만\\s*J)','\\+|바디|/'],
+['ti','티타늄 리프팅','10KJ','티타늄.*(?<!\\d)10\\s*kj','\\+|바디|목|/'],
+['ol','올리지오','100샷','올리지오.*(?<!\\d)100샷','\\+|아이|바디|/'],
+['vn','볼뉴머','100샷','볼뉴머.*(?<!\\d)100샷','\\+|아이|바디|/'],
+['ul','울쎄라피 프라임','300샷','울쎄라.{0,12}프라임.*(?<!\\d)300샷','\\+|아이|바디|100샷|이상|/'],
+['th','써마지 FLX','300샷, 밴스는 600샷 이상 조건','써마지.*(?<!\\d)300샷','\\+|아이|바디|/'],
+['rj','리쥬란힐러','2cc','리쥬란\\s*힐러.*(?<![\\d.])2\\s*cc','\\+|아이|이상|/'],
+['jv','쥬베룩 스킨','1cc','쥬베룩\\s*스킨.*(?<![\\d.])1\\s*cc','\\+|볼륨|아이|/|이상'],
+['lt','리투오','1회','리투오','\\+|파인|아이|목|손|눈|(?<!\\d)[1-5]\\s*cc|/ ?[2-9]'],
+['pt','피코토닝','1회','피코\\s*토닝','\\+(?!1)|슈어|바디|택1|/ ?[2-9]|내맘대로',],
+['po','포텐자','1회, 팁 별도','포텐자.*(1회|팁)','\\+|아그네스|^포텐자 (펌핑 ?)?팁|팁$|바디|목|이중턱|부위|스팟|코 |다이아|^팁|팁값 ?\\((?!.*별도)|포텐자 ?팁값|포텐자팁'],
+['fx','프락셀','얼굴 전체','프락셀.*얼굴\\s*전체|얼굴\\s*전체.*프락셀','\\+|CO2'],
+['aq','아쿠아필','1회','아쿠아필','\\+(?! ?촉촉팩)|피부관리 1회|택'],
+['ld','LDM 물방울','1회','LDM','\\+(?! ?촉촉팩)|큐페이셜 풀|바디|목'],
+['gn','제네시스','1회','제네시스','\\+|택1|바디|/ ?[2-9]|클라리티'],
+['mo','점 제거','1개','점\\s*제거.*(1개|小)','\\+|(?<!\\d)[1-9]0개(?!까지)|비립|쥐젖|사마귀'],
+['ac','염증주사','1개','염증\\s*주사.*(1개|1부위)','\\+'],
+['fl','국산 필러','1cc','국산\\s*필러.*1\\s*cc|필러 국산 1\\s*cc','\\+|입술|바디'],
+['ha','여성 겨드랑이 제모','1회','겨드랑이.*제모|\\[여성\\].*겨드랑이|제모.*겨드랑이','\\+|남성|다한|5회']].map(t=>({id:t[0],n:t[1],u:t[2],a:new RegExp(t[3],'i'),x:new RegExp(t[4]+'|'+MU,'i')}));
+const S={q1:['더쿠 40대 시술 후기','https://theqoo.net/review/3935359028'],q2:['더쿠 상담실장 리프팅 후기','https://theqoo.net/review/4202293800'],z1:['인스티즈 모공 시술 추천','https://www.instiz.net/name/62836334'],z2:['인스티즈 20대 시술 댓글','https://www.instiz.net/pt/7791650']};
+const C=[['모공·피부결',['po','fx','jv','aq'],[['포텐자','po','모공용으로 가장 추천. 3~4주 간격으로 반복해야 유지된다는 후기.','예민하거나 건조한 피부엔 자극이 세다는 의견.',['z1']],['프락셀','fx','모공·여드름 흉터에 효과를 봤다는 후기.','1~2주 붉고, 민감해졌다며 말리는 사람도 있음.',['z1','z2']]]],
+['잔주름·탄력',['sb','wb','th','vn','ol'],[['스킨보톡스','sb','저렴하게 어려 보이고 싶을 때 강력 추천. 2~3개월 유지.','아프고 효과가 빠지면 계속 맞아야 함.',['q1','z1']],['주름보톡스','wb','깊은 주름이 생기기 전에 눈가·미간을 꾸준히. 국산으로 충분했다는 후기.','내성 걱정이 없다는 건 개인 경험일 뿐이에요.',['q1']],['써마지','th','30대 초중반부터 예방용으로 추천.','즉시 끌어올리는 효과를 기대하면 실망. 20대는 굳이라는 의견.',['q2']]]],
+['턱선·이중턱',['im','jb','on','sh','ul'],[['인모드','im','30대 후기에서 가성비 최고로 꼽힘. 이중턱에 만족.','체험가로 5~10분만 하면 예열 수준이라는 지적. 기계 시간 15분 이상인지 문의. 멍 주의.',['q1','q2','z2']],['턱보톡스','jb','10년 넘게 맞고 이제 안 맞아도 된다는 후기.','침샘보톡스는 차이를 모르겠다는 평.',['q1']],['울쎄라','ul','처진 턱선·이중턱에 재시술 의사 최고.','피부가 얇고 볼살이 없으면 비추천.',['q2']]]],
+['장벽·속건조',['rj','ld','lt'],[['리쥬란힐러','rj','피부염이 덜 올라온다는 만족 후기. 볼만 2cc로 충분했다고.','통증이 심하고, 효과를 못 느꼈다는 사람도 있음.',['q1','z1']]]],
+['잡티·톤',['pt','gn','mo'],[['피코토닝','pt','여러 번 받으니 화장으로 잡티가 조금 더 가려지는 정도.','큰 기대는 금물. 저가 색소 레이저로 더 나빠졌다는 경험도 있음.',['q1','z1']]]],
+['중요한 날 직전',['ti','on','im'],[['티타늄','ti','받자마자 효과가 보여 결혼식·촬영 전에 추천.','오래 안 감. 짧으면 1~2주, 길어야 한 달.',['q1','q2','z2']]]],
+['여드름·트러블',['ac','aq','pt'],[]]];
+let snaps=[],D=[],links={},best={},con=-1,lim=30;
+let regs={},reg='서울';const TR=/1회\s*(체험|한정)|체험|첫\s*방문|초진|수량한정|1인\s*1회/,isT=r=>TR.test(r[3])||TR.test(r[2]);
+const br=r=>r[0]+' '+r[1],cl=r=>r[0]=='쁨'?'P':'V',lk=r=>links[r[0]+'|'+r[1]],A=r=>`<a class="${cl(r)}" href="${E(lk(r))}" target="_blank" rel="noopener">${E(br(r))}</a>`,K=r=>r[0]+'|'+r[1]+'|'+r[3];
+function calc(){for(const t of T){const s=new Set;one[t.id]=D.filter(r=>ONE.test(r[3])&&(n=>t.a.test(n)&&!t.x.test(n))(r[3].replace(ONE,'1개 1회 '))).sort((a,b)=>a[4]-b[4]);all[t.id]=D.filter(r=>!ONE.test(r[3])&&t.a.test(r[3])&&!t.x.test(r[3])&&r[2]!='남성제모').sort((a,b)=>a[4]-b[4]);best[t.id]=b0(t.id,()=>1)}}
+function tie(b){const z=new Set,f=b.filter(r=>r[4]==b[0][4]&&!z.has(br(r))&&z.add(br(r)));return f.slice(0,3).map(A).join(', ')+(f.length>3?` 외 ${f.length-3}곳`:'')}
+function rowH(t,b,main,ex){const L=[];const add=(k,x)=>x[0]&&L.push(`<div class="ln"><span class="m">${k}</span><b class="n">${W(x[0][4])}</b><span>${tie(x)} ${tag(x[0])}</span></div>`);
+if(main){const u=one[t.id]?.[0];if(u)add(`1+1 최저 (1개당 ${W(Math.round(u[4]/2))})`,one[t.id]);add('서울 최저',b0(t.id,r=>inR('서울',r)));if(isT(b[0]))add('체험가 빼면',b0(t.id,r=>!isT(r)));}
+add(b[0][0]=='쁨'?'밴스 최저':'쁨 최저',b.filter(r=>r[0]!=b[0][0]));
+return `<details class="row"><summary><span><b>${t.n}</b> <span class="m">${t.u}</span></span><span class="pr n">${W(b[0][4])}</span><span>${tie(b)} ${tag(b[0])}</span>${L.length?`<div class="lns">${L.join('')}</div>`:''}</summary><div class="more">${ex||''}${b.slice(0,8).map(r=>`<div><span>${A(r)} ${E(r[3])} ${tag(r)}</span><b class="n">${W(r[4])}</b></div>`).join('')}</div></details>`}
+const all={},one={},ONE=/(?<!\d)1\s*\+\s*1(?!\d)/;function b0(id,f){const s=new Set;return all[id].filter(f).filter(r=>!s.has(br(r))&&s.add(br(r)))}
+const inR=(g,r)=>regs[g]?.includes(r[0]+'|'+r[1]);const tag=r=>`<span class="tag ${isT(r)?'':'no'}">${isT(r)?'1회 체험가':'체험가 표시 없음'}</span>`;
+let tg='전국',og='전국';const ok=(g,r)=>g=='전국'||inR(g,r),chip=(id,g)=>$(id).innerHTML=['전국',...Object.keys(regs)].map(x=>`<button data-g="${E(x)}" class="${x==g?'on':''}">${E(x)}</button>`).join('');
+function trial(){chip('tc',tg);const bs=[...new Set(D.filter(r=>ok(tg,r)&&isT(r)).map(br))].sort();$('tn').textContent=tg=='전국'?'시술을 누르면 지역별 체험가 최저가가 펼쳐져요.':`${tg} 확인 지점: ${bs.join(', ')}`;
+$('trial').innerHTML=T.map(t=>[t,b0(t.id,r=>isT(r)&&ok(tg,r))]).filter(x=>x[1].length).map(([t,b])=>rowH(t,b,0,tg=='전국'?Object.keys(regs).map(g=>[g,b0(t.id,r=>isT(r)&&inR(g,r))]).filter(x=>x[1].length).map(([g,x])=>`<div><span><b>${E(g)} 최저</b> ${tie(x)}</span><b class="n">${W(x[0][4])}</b></div>`).join('')+'<p class="m" style="margin:10px 0 0">전국 낮은 가격순</p>':'')).join('')||'<p>확인된 체험가가 없어요.</p>'}
+const OG=[['국산 주름보톡스',/주름\s*보톡스/,/내성|독일|미국|수입|목주름/],['피코토닝',/피코\s*토닝/],['염증주사',/염증/],['LDM 물방울',/LDM/],['목주름 (약제 표시 없음)',/^(\[.*?\] )?(국산 )?목주름( 보톡스)?\s*1\+1(줄)?/],['밴딩주사',/밴딩/],['침샘보톡스',/침샘/],['민트실',/민트실/],['아큐브이핏',/아큐브이핏/],['피코지우개',/피코(슈어)?지우개/],['물광주사',/물광/],['미희주사 목주름',/미희/]];
+function oneplus(){chip('oc',og);const X=D.filter(r=>ONE.test(r[3])&&ok(og,r)).sort((a,b)=>a[4]-b[4]),used=new Set,uq=b=>{const s=new Set;return b.filter(r=>!s.has(br(r))&&s.add(br(r)))};
+const line=r=>`<div><span>${A(r)} ${E(r[3])} ${tag(r)}</span><b class="n">${W(r[4])}</b></div>`;
+const g=OG.map(([n,a,x])=>{const b=X.filter(r=>!used.has(r)&&a.test(r[3])&&!(x&&x.test(r[3])));b.forEach(r=>used.add(r));return[n,uq(b)]}).filter(x=>x[1].length);const rest=X.filter(r=>!used.has(r));
+$('op').innerHTML=(g.map(([n,b])=>`<details class="row"><summary><span><b>${n}</b> <span class="m">1개당 ${W(Math.round(b[0][4]/2))}</span></span><span class="pr n">${W(b[0][4])}</span><span>${tie(b)} ${tag(b[0])}</span></summary><div class="more">${b.slice(0,10).map(line).join('')}</div></details>`).join('')+(rest.length?`<details class="row"><summary><span><b>그 외 1+1</b></span><span class="pr n">${rest.length}개</span><span class="m">눌러서 보기</span></summary><div class="more">${rest.map(line).join('')}</div></details>`:''))||'<p>이 지역에서 확인된 1+1이 없어요.</p>'}
+const nz=s=>s.toLowerCase().replace(/톡신/g,'보톡스').replace(/\s/g,'');
+function find(q,g,noT,n){const w=q.split(/\s+/).map(nz).filter(Boolean);return w.length?D.filter(r=>ok(g,r)&&!(noT&&isT(r))&&(x=>w.every(k=>x.includes(k)))(nz(r[3]))).sort((a,b)=>a[4]-b[4]):[]}
+function search(){const q=$('sq').value.trim();if(!q){$('so').innerHTML='<p class="m">쁨·밴스 전체 항목에서 싼 순서로 찾아드려요.</p>';return}const f=find(q,$('sr').value||'전국',$('st').checked);$('so').innerHTML=`<p class="m">${f.length.toLocaleString()}개${f.length>40?', 싼 순서로 40개':''}</p>`+f.slice(0,40).map(r=>`<div class="hit"><span>${A(r)} ${E(r[3])} ${tag(r)}</span><b class="n">${W(r[4])}</b></div>`).join('')}
+let ready=0;
+function ctx(g){const f=b=>b[0]?`${b[0][4]}원 ${[...new Set(b.filter(r=>r[4]==b[0][4]).map(br))].slice(0,3).join('·')}${isT(b[0])?'(체험가)':''}`:'없음';
+return T.map(t=>`${t.n} ${t.u}: ${g} ${f(b0(t.id,r=>ok(g,r)))}; 체험가 제외 ${f(b0(t.id,r=>ok(g,r)&&!isT(r)))}${(x=>x[0]?`; 1+1 ${f(x)}`:'')(one[t.id].filter(r=>ok(g,r)))}`).join('\n')+'\n\n커뮤니티 개인 후기:\n'+C.flatMap(c=>c[2].map(x=>`${c[0]}/${x[0]}: ${x[2]} 주의: ${x[3]}`)).join('\n')}
+const mk=g=>`너는 피부 시술 가격 안내 도우미다. 한국어 존댓말로 짧게, 마크다운 없이 답한다. 고민에 맞는 시술을 최대 3개 골라 각각 이유 한 줄, 가격과 지점, 체험가 여부, 주의점 한 줄을 쓴다. 가격·지점은 아래 표에 있는 것만 쓰고 지어내지 않는다. 표에 맞는 시술이 없으면 없다고 말한다. 후기는 개인 의견이라고 밝힌다. 진단하지 않는다. 갑자기 커지거나 색이 변한 점, 피가 나거나 낫지 않는 병변, 심한 염증·통증, 임신·수유, 복용약이나 켈로이드 이야기가 있으면 시술을 권하기 전에 피부과 전문의 진료를 먼저 권한다. 미성년자로 보이면 시술을 권하지 말고 보호자와 피부과 상담을 권한다. 마지막 줄에 시술 전 의사 상담이 필요하다고 쓴다. 가격은 모두 VAT 포함이다. 지역: ${g}\n\n${ctx(g)}\n\n질문: `;
+const KW=[[/모공|피부결|블랙헤드|피지|흉터|패인/,0],[/주름|탄력|노화|팔자/,1],[/턱|윤곽|볼살|얼굴살|브이라인|v라인|처짐|처진/i,2],[/건조|장벽|예민|민감|속당김|푸석/,3],[/잡티|기미|주근깨|톤|칙칙|색소|미백|(^|\s)점(\s|이|을|도|빼|제거|$)/,4],[/결혼|웨딩|면접|촬영|소개팅|급하|급해/,5],[/여드름|트러블|뾰루지|염증/,6]],KX=[[/제모|겨드랑이|털/,'ha'],[/필러|볼륨|꺼[진짐]/,'fl']];
+const RED=/피가|피나|출혈|커지|커졌|색이 ?변|고름|임신|수유|켈로이드|복용|이소티논|통증|아프|아파|낫지|알레르기|화상/,KID=/초등학생|중학생|고등학생|중딩|고딩|미성년|(^|\D)1[0-8] ?(살|세)/;
+let picks=[],stop=0;
+function free(q,o=$('fo')){picks=[];stop=KID.test(q)||RED.test(q);const g=$('ar').value,msg=x=>{o.innerHTML=`<p>${x}</p>`};
+if(KID.test(q))return msg('미성년자라면 시술을 고르기 전에 보호자와 함께 피부과에서 상담해 주세요.');
+if(RED.test(q))return msg('적어주신 내용은 시술보다 피부과 전문의 진료가 먼저예요. 증상이나 복용 약, 임신 여부를 꼭 말씀해 주세요.');
+const bm=q.match(/(\d+(?:\.\d+)?)\s*만/)||0,bw=q.replace(/,/g,'').match(/(\d{4,})\s*원/),bud=bm?bm[1]*1e4:bw?+bw[1]:1e9,noT=/체험가?\s*(빼|말고|제외)/.test(q);
+const ids=new Map,add=(id,c)=>ids.has(id)||ids.set(id,c);
+for(const t of T)if(nz(q).includes(t.id=='mo'?'점제거':nz(t.n.replace(/국산 |여성 /,'').split(' ')[0]).replace(/힐러$|피$/,'')))add(t.id,'직접 적은 시술');
+const L=KW.filter(k=>k[0].test(q)).map(k=>C[k[1]]),K=L.map(c=>[...new Set([...c[2].map(x=>x[1]),...c[1]])]);
+for(let i=0;i<5;i++)L.forEach((c,j)=>K[j][i]&&add(K[j][i],c[0]));for(const[r,id]of KX)if(r.test(q))add(id,id=='ha'?'제모':'볼륨');
+if(!ids.size)return msg('어떤 고민인지 못 알아들었어요. 모공, 주름, 턱선, 건조, 잡티, 여드름, 제모 같은 단어를 넣어 주세요.');
+const R=[...ids].map(([id,c])=>[T.find(t=>t.id==id),c,b0(id,r=>ok(g,r)&&!(noT&&isT(r)))]).filter(x=>x[2][0]&&x[2][0][4]<=bud).slice(0,4);
+if(!R.length)return msg(`${E(g)}에서 조건에 맞는 가격을 못 찾았어요. 예산이나 지역을 바꿔 보세요.`);
+picks=R;o.innerHTML=`<p class="m">${E(g)}${bud<1e9?`, ${W(bud)} 이하`:''}${noT?', 체험가 제외':''}</p>`+R.map(([t,c,b])=>{const n=C.flatMap(x=>x[2]).find(x=>x[1]==t.id);return `<div class="fr"><b>${t.n}</b> <span class="m">${t.u} / ${c}</span><br><b class="n">${W(b[0][4])}</b> ${tie(b)} ${tag(b[0])}${n?`<br><span class="m">후기: ${n[2]} 주의: ${n[3]}</span>`:''}</div>`}).join('')+'<p class="m">커뮤니티 후기와 가격 기준이라 진단이 아니에요. 시술 전 의사와 상담하세요.</p>'}
+const getQ=()=>{const q=$('aq').value.trim();if(!q){$('gs').textContent='위 칸에 고민을 먼저 적어 주세요.';$('aq').focus()}return q};
+$('af').onsubmit=e=>{e.preventDefault();const q=$('aq').value.trim();if(!ready)$('fo').textContent='가격을 불러오는 중이에요.';else if(q)free(q);else $('fo').textContent='고민을 먼저 적어 주세요.'};
+let gq='';
+function goUp(){const q=$('aq').value.trim(),a=$('go');gq='';if(!ready||!q)return a.removeAttribute('href');free(q,document.createElement('div'));if(stop)return a.removeAttribute('href');
+const p=picks.slice(0,3).map(([t,,b])=>`${t.n} ${t.u} ${b[0][4]}원 ${br(b[0])}${isT(b[0])?' 체험가':''}`).join(', ');
+gq=`피부 고민: ${[...q].slice(0,200).join('')}. 지역: ${$('ar').value}. 맞는 피부과 시술을 최대 3개 추천하고 이유와 주의점을 알려줘.${p?` 참고 가격(VAT 포함): ${p}`:''}`;
+a.href='https://www.google.com/search?udm=50&hl=ko&q='+encodeURIComponent(gq)}
+for(const i of['aq','ar'])for(const e of['input','change','compositionend'])$(i).addEventListener(e,goUp);
+$('go').onkeydown=e=>{if(e.key==' '||(e.key=='Enter'&&!$('go').href)){e.preventDefault();$('go').click()}};
+$('go').onclick=()=>{const q=$('aq').value.trim();if(!ready||!q){$('fo').textContent=q?'가격을 불러오는 중이에요.':'고민을 먼저 적어 주세요.';return}
+free(q);if(stop||!gq)return;try{navigator.clipboard.writeText(gq).then(()=>{$('fm').textContent='고민을 복사해 뒀어요. 구글 창이 비어 있으면 입력칸에 Ctrl+V(휴대폰은 길게 눌러 붙여넣기) 하세요.'},()=>{})}catch{}};
+$('gm').onclick=e=>{const q=ready?getQ():'';if(!q){e.preventDefault();return}const p=mk($('ar').value)+q,bad=()=>{$('gt').hidden=false;$('gt').value=p;$('gs').textContent='자동 복사가 안 됐어요. 아래 글을 복사해 제미나이에 붙여넣어 주세요.'};try{navigator.clipboard.writeText(p).then(()=>{$('gt').hidden=true;$('gs').textContent='복사했어요. 제미나이 창에 붙여넣고 보내세요.'},bad)}catch{bad()}};$('gt').onfocus=()=>$('gt').select();
+for(const i of['sq','sr','st'])$(i).oninput=()=>{if(ready)search()};
+for(const[i,f]of[['tc',g=>{tg=g;trial()}],['oc',g=>{og=g;oneplus()}]])$(i).onclick=e=>{const b=e.target.closest('button');if(b)f(b.dataset.g)};
+function region(){const id=$('rt').value;$('rc').innerHTML=Object.keys(regs).map(g=>[g,b0(id,r=>inR(g,r))]).sort((x,y)=>(x[1][0]?.[4]??1e9)-(y[1][0]?.[4]??1e9)).map(([g,b])=>`<div class="row"><div class="rr"><b>${E(g)}</b><span class="pr n">${b[0]?W(b[0][4]):''}</span><span>${b[0]?tie(b)+`<br>${tag(b[0])} <span class="m">${E(b[0][3])}</span>`:'<span class="m">확인된 가격 없음</span>'}</span></div></div>`).join('');
+$('rg').innerHTML=Object.keys(regs).map(g=>`<button data-g="${E(g)}" class="${g==reg?'on':''}">${E(g)}</button>`).join('');
+const bs=[...new Set(D.filter(r=>inR(reg,r)).map(br))];$('rn').textContent=`${reg}에서 확인한 지점: ${bs.sort().join(', ')}`;
+$('rl').innerHTML=T.map(t=>[t,b0(t.id,r=>inR(reg,r))]).filter(x=>x[1].length).map(([t,b])=>rowH(t,b)).join('')}
+const Z={'서울·경기·인천':['서울','경기·인천'],'강원':['강릉'],'대전·충청':['대전','천안·당진'],'대구':['대구'],'부산·울산·경남':['부산','울산','김해·거제'],'광주·전라':['광주','전주·군산'],'제주':['제주']};
+let zn='서울·경기·인천',op=null,sel=null;const inZ=r=>Z[zn].some(g=>inR(g,r)),zb=id=>b0(id,inZ);
+function low(){const ids=con<0?null:C[con][1];
+$('zc').innerHTML=Object.keys(Z).map(z=>`<button data-z="${z}" aria-pressed="${z==zn}" class="${z==zn?'on':''}">${z} <small>${new Set(Z[z].flatMap(g=>regs[g]||[])).size}곳</small></button>`).join('');
+const L=T.filter(t=>!ids||ids.includes(t.id)).map(t=>[t,zb(t.id)]).filter(x=>x[1].length);if(!L.some(x=>x[0].id==op))op=null;
+$('low').innerHTML=L.map(([t,b])=>{const on=op==t.id,m=b[0][4],P=new Map;for(const r of b){const k=r[4]+(isT(r)?'T':'');P.set(k,[...(P.get(k)||[]),r])}const lw=b.filter(r=>r[4]==m);
+return `<div class="it${on?' on':''}"><button class="hd" data-t="${t.id}" aria-expanded="${on}"><span><b style="font-size:18px">${t.n}</b> <span class="m">${t.u}</span><br><span class="m">${lw.slice(0,3).map(r=>E(br(r))).join(', ')}${lw.length>3?` 외 ${lw.length-3}곳`:''}${isT(b[0])?' / 1회 체험가':''}</span></span><span class="lw"><i>최저가</i><b>${W(m)}</b>${b[0][5]>m?`<s>${W(b[0][5])}</s>`:''}</span><span class="pl">${on?'지도 닫기':`지점 ${b.length}곳 보기`}</span></button>${on?`<div class="bl">${[...P.values()].map(x=>`<div class="bg"><b class="n">${W(x[0][4])}</b><span>${x.map(r=>`<button data-b="${E(br(r))}" class="${br(r)==sel?'sel':r[4]==m?'lo':''}">${E(br(r))}${r[4]==m?' 최저':''}</button>`).join('')}${isT(x[0])?'<span class="m">1회 체험가</span>':''}</span></div>`).join('')}</div>`:''}</div>`}).join('')||'<p>이 권역에서 확인된 가격이 없어요.</p>';
+$('split').classList.toggle('o',!!op);$('mp').hidden=!op;$('chips').innerHTML=`<button data-c="-1" class="${con<0?'on':''}">전체</button>`+C.map((c,i)=>`<button data-c="${i}" class="${con==i?'on':''}">${c[0]}</button>`).join('');
+const l=con<0?C.filter(c=>c[2][0]).slice(0,5).map(c=>[c[0],c[2][0]]):C[con][2].map(x=>['',x]);
+$('notes').innerHTML=l.map(([h,x])=>{const b=best[x[1]];return `<div class="note">${h?`<span class="m">${h}</span><br>`:''}<b>${x[0]}</b> ${b[0]?`<span class="n">${W(b[0][4])}부터</span>`:''}<br>${x[2]}<br><span class="m">주의: ${x[3]}</span></div>`}).join('')||'<p class="m">이 고민은 찾은 후기 글에 구체적인 추천이 없어 가격만 보여드려요.</p>'}
+function pick(id){op=op==id?null:id;sel=op?br(zb(op)[0]):null;low();drawMap();if(op)requestAnimationFrame(()=>{const e=innerWidth<=800?$('mp'):document.querySelector('.it.on');e.scrollIntoView({block:innerWidth<=800?'start':'nearest'})})}
+function choose(x){sel=x;low();card();pins.forEach(p=>p.e.classList.toggle('sel',p.b==x));const p=pins.find(p=>p.b==x);if(p&&map)map.panTo(p.pos)}
+function card(){const b=zb(op),r=b.find(r=>br(r)==sel),d=r[4]-b[0][4];$('mt').textContent=T.find(t=>t.id==op).n+' 지점 지도';
+$('mc').innerHTML=`<span><b>${E(br(r))}</b> <b class="n">${W(r[4])}</b><br><span class="m">${d?`최저가보다 ${W(d)} 비싸요`:`${zn} 최저가예요`}${isT(r)?' / 1회 체험가':''}</span><br><span class="m">${E(r[3])}</span></span><a class="btn" target="_blank" rel="noopener" href="https://map.kakao.com/?q=${encodeURIComponent(kq(r))}">카카오맵에서 보기</a>`}
+const kq=r=>(r[0]=='쁨'?'쁨의원 ':'밴스의원 ')+r[1];let map,pins=[],run=0,sdk;const spot={};
+function loadSdk(){return sdk??=new Promise((y,n)=>{const k=window.KAKAO_KEY;if(!k)return n('key');const c=document.createElement('script'),t=setTimeout(()=>n('time'),10000);c.src='https://dapi.kakao.com/v2/maps/sdk.js?appkey='+encodeURIComponent(k)+'&libraries=services&autoload=false';c.onload=()=>kakao.maps.load(()=>{clearTimeout(t);y()});c.onerror=()=>n('load');document.head.append(c)})}
+// 카카오 장소 검색에서 병원 이름과 지점 이름이 둘 다 맞는 곳만 핀으로 씁니다.
+function locate(r){const k=br(r);return spot[k]??=new Promise(y=>{const z=s=>s.replace(/\s/g,''),st=r[1].replace(/점$/,'');let done=0;const fin=v=>{if(!done){done=1;if(v===undefined)delete spot[k];y(v||null)}};setTimeout(fin,8000);new kakao.maps.services.Places().keywordSearch(kq(r),(d,s)=>{if(s=='ERROR')return fin();const f=(d||[]).filter?.(p=>z(p.place_name).includes(r[0]+(r[0]=='쁨'?'':'의원'))&&z(p.place_name).includes(st))||[];const p=f.find(p=>z(p.place_name).endsWith(st+'점'))||(/2호/.test(st)?f[0]:f.find(p=>!/2호/.test(p.place_name)));fin(p?{y:+p.y,x:+p.x}:null)})})}
+async function drawMap(){const me=++run;if(!op)return;card();pins.forEach(p=>p.o.setMap(null));pins=[];
+try{await loadSdk()}catch(e){if(me!=run)return;$('mv').style.display='none';$('mn').textContent=e=='key'?'지도를 준비하고 있어요. 아래 버튼으로 카카오맵에서 위치를 볼 수 있어요.':'카카오맵을 불러오지 못했어요. 아래 버튼으로 위치를 볼 수 있어요.';return}
+if(me!=run)return;const M=kakao.maps;$('mv').style.display='';$('mn').textContent='지점 위치를 찾고 있어요.';
+if(!map){map=new M.Map($('mv'),{center:new M.LatLng(37.55,126.98),level:9});map.addControl(new M.ZoomControl(),M.ControlPosition.RIGHT);const far=()=>$('mv').classList.toggle('far',map.getLevel()>6);M.event.addListener(map,'zoom_changed',far);far()}map.relayout();
+const b=zb(op),bd=new M.LatLngBounds();let miss=0,i=0;
+await Promise.all([...Array(4)].map(async()=>{while(i<b.length&&me==run){const r=b[i++],p=await locate(r);if(me!=run)return;if(!p){miss++;continue}const lo=r[4]==b[0][4],e=document.createElement('button'),pos=new M.LatLng(p.y,p.x),n=br(r);e.className='pin'+(r[0]=='쁨'?' k':'')+(lo?' lo':'')+(n==sel?' sel':'');e.textContent=(lo?'최저 ':'')+W(r[4]);e.setAttribute('aria-label',n+' '+W(r[4])+(lo?' 최저가':''));e.title=n;e.onclick=()=>choose(n);bd.extend(pos);pins.push({b:n,e,pos,o:new M.CustomOverlay({map,position:pos,content:e,zIndex:lo?9:1,clickable:true})})}}));
+if(me!=run)return;if(pins.length){map.setBounds(bd);if(pins.length<2)map.setLevel(5)}
+$('mn').textContent='노랑 최저가 / 자두색 밴스 / 청록 쁨'+(miss?`. 지도에서 못 찾은 ${miss}곳은 목록에서 확인하세요.`:'')}
+$('zc').onclick=e=>{const b=e.target.closest('button');if(b){const was=op;zn=b.dataset.z;op=was&&zb(was).length?was:null;sel=op?br(zb(op)[0]):null;low();drawMap()}};
+$('low').onclick=e=>{const x=e.target.closest('[data-b]'),h=e.target.closest('[data-t]');if(x)choose(x.dataset.b);else if(h)pick(h.dataset.t)};$('mx').onclick=()=>pick(op);
+function com(){$('com').innerHTML=C.filter(c=>c[2].length).map(c=>c[2].map((x,i)=>{const b=best[x[1]],t=T.find(t=>t.id==x[1]);return `<div class="com"><div class="m">${i?'':c[0]}</div><div><h3>${x[0]}</h3><p>${x[2]}</p><p class="m">주의: ${x[3]}</p><p class="m">${x[4].map(s=>`<a href="${S[s][1]}" target="_blank" rel="noopener">${S[s][0]}</a>`).join(' / ')}</p></div><div>${b[0]?`<span class="pr n">${W(b[0][4])}</span> <span class="m">${t.u}</span><br>${tie(b)}<br><span class="m">${E(b[0][3])}</span>`:''}</div></div>`}).join('')).join('')}
+let dss=[],keys=[],eg='서울';
+const KEEP=/내성|독일|미국|수입|프리미엄|제오민|엘러간|코어|티엠버스|바디|아이|남성|여성|남자|제모/,short=n=>n.replace(/\[([^\[\]]*)\]/g,(m,x)=>KEEP.test(x)&&!/이벤트|체험/.test(x)?x+' ':'').replace(/[\[\]]/g,'').replace(/\((?:[^()]*(?:체험|한정|첫방문|이벤트)[^()]*)\)/g,'').replace(/\(\s*\)/g,'').replace(/★?\s*12월\s*-|[★♥❤️♡☆■▶]|1회\s*(체험가?|한정가?)|체험가|한정가/g,'').replace(/\s+/g,' ').trim(),gkey=n=>nz(short(n)).replace(/(?<!\d)1회|[.,·/*]/g,'');
+function mkKeys(d){const m=new Map;for(const t of T)for(const r of d)if(!m.has(r)&&!ONE.test(r[3])&&r[2]!='남성제모'&&t.a.test(r[3])&&!t.x.test(r[3]))m.set(r,'#'+t.id);for(const r of d)if(!m.has(r))m.set(r,gkey(r[3]));return m}
+function grp(i,fb){const G=new Map;for(const r of dss[i]){if(!ok(eg,r)||(fb&&r[0]!=fb))continue;const k=keys[i].get(r);if(!k)continue;let g=G.get(k);if(!g)G.set(k,g=new Map);const o=g.get(br(r));if(!o||r[4]<o[4])g.set(br(r),r)}return G}
+function track(){if(!dss.length)return;chip('ec',eg);const q=nz($('q').value.trim()),fb=$('fb').value,fe=$('fe').value,Gs=dss.map((_,i)=>grp(i,fb)),last=Gs.at(-1),pv=dss.length>1;
+let L=[];for(const[k,g]of last){const b=[...g.values()].sort((x,y)=>x[4]-y[4]),t=k[0]=='#'&&T.find(t=>'#'+t.id==k),nm=t?t.n:short(b[0][3])||b[0][3],lo=b[0];
+if(q&&!nz(nm).includes(q)&&!b.some(r=>nz(r[3]).includes(q)))continue;const prev=Gs.slice(0,-1).map(G=>G.get(k)?Math.min(...[...G.get(k).values()].map(r=>r[4])):null);
+if(fe=='1'&&!b.some(r=>r[5])||fe=='2'&&!b.some(r=>r[6])||fe=='4'&&b.at(-1)[4]==lo[4]||fe=='3'&&!prev.some(p=>p!=null&&p!=lo[4]))continue;L.push({t,nm,b,lo,prev})}
+L.sort((x,y)=>(x.t?T.indexOf(x.t):99)-(y.t?T.indexOf(y.t):99)||y.b.length-x.b.length||x.nm.localeCompare(y.nm,'ko'));
+$('cnt').textContent=L.length?`${eg} 시술 ${L.length.toLocaleString()}개`:(fe=='3'&&!pv?'아직 12월 가격만 있어요. 다음 달 가격이 추가되면 바뀐 시술이 여기에 모여요.':'조건에 맞는 시술이 없어요.');
+$('tb').innerHTML=L.slice(0,lim).map(({t,nm,b,lo,prev})=>{const P=new Map;for(const r of b){const k=r[4]+(isT(r)?'T':'');P.set(k,[...(P.get(k)||[]),r])}const ps=[...P.values()],low=ps.filter(x=>x[0][4]==lo[4]).flat(),dif=ps.filter(x=>x[0][4]!=lo[4]),one=x=>`<div class="dl"><b class="n">${W(x[0][4])}</b><span>${x.map(A).join(', ')} ${isT(x[0])?tag(x[0]):''}</span></div>`;
+return `<div class="ev"><div class="eh"><h3>${E(nm)} ${t?`<span class="m">${t.u}</span>`:''}</h3><div class="ep">${prev.map((p,i)=>p!=null?`<span class="m n">${E(snaps[i].label)} 최저 ${W(p)} → </span>`:'').join('')}<span class="m">${E(snaps.at(-1).label)} 최저</span> <b class="pr n">${W(lo[4])}</b> <small class="m n">${lo[5]?`정상가 <s>${W(lo[5])}</s>`:'정상가 표시 없음'}</small></div></div><div class="ew">${low.map(A).join(', ')} ${tag(lo)} <span class="m">${lo[6]?'~'+E(lo[6].slice(2).replaceAll('-','.'))+' 종료':''}</span></div>${dif.length?`<div class="dfs"><span class="m">다른 지점은 얼마?</span>${dif.slice(0,3).map(one).join('')}${dif.length>3?`<details><summary>가격 ${dif.length-3}개 더 보기</summary>${dif.slice(3).map(one).join('')}</details>`:''}</div>`:''}</div>`}).join('');$('mo').hidden=L.length<=lim}
+$('ec').onclick=e=>{const b=e.target.closest('button');if(b){eg=b.dataset.g;lim=30;track()}};
+function route(){let h=location.hash.slice(1);if(!['low','trial','oneplus','track','region','community','source'].includes(h))h='low';for(const s of document.querySelectorAll('main>section'))s.hidden=s.id!='s-'+h;for(const a of document.querySelectorAll('nav a'))a.classList.toggle('on',a.hash=='#'+h)}
+addEventListener('hashchange',route);route();
+$('chips').onclick=e=>{const b=e.target.closest('button');if(b){con=+b.dataset.c;const o=op;low();if(o!=op)drawMap()}};
+for(const i of['q','fb','fe'])$(i).oninput=()=>{lim=30;track()};$('mo').onclick=()=>{lim+=30;track()};
+(async()=>{try{const ix=await(await fetch('data/index.json')).json();snaps=ix.snapshots;links=ix.links;regs=ix.regions;const ds=await Promise.all(snaps.map(async s=>(await fetch(s.file)).json()));
+D=ds.at(-1);dss=ds;keys=ds.map(mkKeys);calc();
+const w={쁨:0,밴스:0,x:0};for(const t of T){const b=best[t.id];if(!b.length)continue;const s=new Set(b.filter(r=>r[4]==b[0][4]).map(r=>r[0]));s.size>1?w.x++:w[b[0][0]]++}
+$('ttl').textContent=`시술 ${w.쁨+w.밴스+w.x}개 중 ${w.밴스}개는 밴스, ${w.쁨}개는 쁨이 최저가${w.x?`, ${w.x}개는 같아요`:'예요'}`;
+$('sub').textContent=`${snaps.at(-1).date.replaceAll('-','.')} 확인, 쁨 ${new Set(D.filter(r=>r[0]=='쁨').map(r=>r[1])).size}개·밴스 ${new Set(D.filter(r=>r[0]=='밴스').map(r=>r[1])).size}개 지점 기준, VAT 포함가`;
+$('th').textContent='지역별로 같은 시술을 묶어 12월 최저가와 지점별 가격 차이를 보여드려요. 정상가는 병원이 할인 전 가격으로 적은 금액이라, 이벤트가 끝난 뒤 실제 가격은 다를 수 있어요. 다음 달 가격을 추가하면 12월과 비교돼요.';
+for(const[i,b]of[['lp','쁨'],['lv','밴스']])$(i).innerHTML=[...new Set(D.filter(r=>r[0]==b).map(r=>r[1]))].sort().map(x=>`<a href="${E(links[b+'|'+x])}" target="_blank" rel="noopener">${E(x)}</a>`).join(', ');
+$('rt').innerHTML=T.filter(t=>best[t.id].length).map(t=>`<option value="${t.id}">${t.n} (${t.u})</option>`).join('');$('rt').onchange=region;$('rg').onclick=e=>{const b=e.target.closest('button');if(b){reg=b.dataset.g;region()}};
+trial();oneplus();search();for(const i of['sr','ar'])$(i).innerHTML='<option>전국</option>'+Object.keys(regs).map(g=>`<option>${E(g)}</option>`).join('');$('ar').value='서울';ready=1;goUp();
+low();com();track();region()}catch(e){$('sub').textContent='가격을 불러오지 못했어요. 새로고침해 주세요.';console.error(e)}})();
+}</script></body></html>
